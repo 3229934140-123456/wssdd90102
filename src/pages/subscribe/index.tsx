@@ -1,10 +1,12 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { View, Text, ScrollView, Input, Button } from '@tarojs/components';
+import Taro from '@tarojs/taro';
 import classnames from 'classnames';
 import styles from './index.module.scss';
 import TagSelector from '@/components/TagSelector';
 import DiscussionCard from '@/components/DiscussionCard';
-import { campusList, topicList, defaultKeywords, mockDiscussions } from '@/data/discussions';
+import { campusList, topicList, defaultKeywords } from '@/data/discussions';
+import { useAppStore } from '@/store';
 import type { UrgencyLevel } from '@/types';
 
 type TabFilter = 'all' | UrgencyLevel;
@@ -17,11 +19,32 @@ const topicCategories = [
 ];
 
 const SubscribePage: React.FC = () => {
-  const [selectedCampuses, setSelectedCampuses] = useState<string[]>(['main', 'east']);
-  const [selectedTopics, setSelectedTopics] = useState<string[]>(['canteen2', 'dorm-hot', 'activity-welcome']);
-  const [selectedKeywords, setSelectedKeywords] = useState<string[]>(['二食堂', '宿舍热水', '迎新晚会']);
+  const {
+    subscriptionPlans,
+    activePlanId,
+    discussions,
+    setActivePlan,
+    createSubscriptionPlan,
+    getActivePlan
+  } = useAppStore();
+
+  const activePlan = useMemo(() => getActivePlan(), [activePlanId, subscriptionPlans]);
+
+  const [selectedCampuses, setSelectedCampuses] = useState<string[]>(activePlan?.config.campuses || []);
+  const [selectedTopics, setSelectedTopics] = useState<string[]>(activePlan?.config.topics || []);
+  const [selectedKeywords, setSelectedKeywords] = useState<string[]>(activePlan?.config.keywords || []);
   const [keywordInput, setKeywordInput] = useState('');
   const [activeTab, setActiveTab] = useState<TabFilter>('all');
+  const [savePlanName, setSavePlanName] = useState('');
+  const [showSaveInput, setShowSaveInput] = useState(false);
+
+  useEffect(() => {
+    if (activePlan) {
+      setSelectedCampuses(activePlan.config.campuses);
+      setSelectedTopics(activePlan.config.topics);
+      setSelectedKeywords(activePlan.config.keywords);
+    }
+  }, [activePlanId]);
 
   const toggleCampus = (id: string) => {
     setSelectedCampuses(prev =>
@@ -49,13 +72,38 @@ const SubscribePage: React.FC = () => {
     }
   };
 
+  const handleSwitchPlan = (planId: string) => {
+    setActivePlan(planId);
+    Taro.showToast({ title: '已切换方案', icon: 'success' });
+  };
+
+  const handleSaveCurrent = () => {
+    setShowSaveInput(true);
+  };
+
+  const confirmSavePlan = () => {
+    const name = savePlanName.trim();
+    if (!name) {
+      Taro.showToast({ title: '请输入方案名称', icon: 'none' });
+      return;
+    }
+    createSubscriptionPlan(name, {
+      campuses: selectedCampuses,
+      topics: selectedTopics,
+      keywords: selectedKeywords
+    });
+    setSavePlanName('');
+    setShowSaveInput(false);
+    Taro.showToast({ title: '方案已保存', icon: 'success' });
+  };
+
   const allKeywords = useMemo(() => {
     const set = new Set([...defaultKeywords, ...selectedKeywords]);
     return Array.from(set);
   }, [selectedKeywords]);
 
   const filteredDiscussions = useMemo(() => {
-    let list = mockDiscussions.filter(d => {
+    let list = discussions.filter(d => {
       if (selectedCampuses.length > 0 && !selectedCampuses.includes(d.campus)) return false;
       if (selectedTopics.length > 0 && !selectedTopics.includes(d.topic)) return false;
       if (selectedKeywords.length > 0) {
@@ -70,10 +118,10 @@ const SubscribePage: React.FC = () => {
     }
 
     return list.sort((a, b) => b.postTime.localeCompare(a.postTime));
-  }, [selectedCampuses, selectedTopics, selectedKeywords, activeTab]);
+  }, [discussions, selectedCampuses, selectedTopics, selectedKeywords, activeTab]);
 
   const tabCounts = useMemo(() => {
-    const base = mockDiscussions.filter(d => {
+    const base = discussions.filter(d => {
       if (selectedCampuses.length > 0 && !selectedCampuses.includes(d.campus)) return false;
       if (selectedTopics.length > 0 && !selectedTopics.includes(d.topic)) return false;
       if (selectedKeywords.length > 0) {
@@ -88,10 +136,10 @@ const SubscribePage: React.FC = () => {
       normal: base.filter(d => d.urgency === 'normal').length,
       watch: base.filter(d => d.urgency === 'watch').length
     };
-  }, [selectedCampuses, selectedTopics, selectedKeywords]);
+  }, [discussions, selectedCampuses, selectedTopics, selectedKeywords]);
 
-  const todayCount = mockDiscussions.length;
-  const urgentCount = mockDiscussions.filter(d => d.urgency === 'urgent').length;
+  const todayCount = discussions.length;
+  const urgentCount = discussions.filter(d => d.urgency === 'urgent').length;
 
   const tabs: { key: TabFilter; label: string }[] = [
     { key: 'all', label: '全部' },
@@ -120,6 +168,49 @@ const SubscribePage: React.FC = () => {
             <Text className={styles.statLabel}>匹配结果</Text>
           </View>
         </View>
+      </View>
+
+      <View className={styles.planSection}>
+        <View className={styles.planHeader}>
+          <Text className={styles.planTitle}>📋 订阅方案</Text>
+          <View className={styles.saveBtn} onClick={handleSaveCurrent}>
+            <Text className={styles.saveBtnText}>+ 保存当前</Text>
+          </View>
+        </View>
+
+        <ScrollView className={styles.planScroll} scrollX>
+          <View className={styles.planScrollInner}>
+            {subscriptionPlans.map(plan => (
+              <View
+                key={plan.id}
+                className={classnames(styles.planChip, activePlanId === plan.id && styles.planActive)}
+                onClick={() => handleSwitchPlan(plan.id)}
+              >
+                <Text className={styles.planIcon}>{plan.icon}</Text>
+                <Text className={classnames(styles.planName, activePlanId === plan.id && styles.planNameActive)}>
+                  {plan.name}
+                </Text>
+              </View>
+            ))}
+          </View>
+        </ScrollView>
+
+        {showSaveInput && (
+          <View className={styles.saveInputRow}>
+            <Input
+              className={styles.saveInput}
+              placeholder="输入方案名称，如：迎新专项"
+              value={savePlanName}
+              onInput={e => setSavePlanName(e.detail.value)}
+            />
+            <Button className={styles.saveConfirmBtn} onClick={confirmSavePlan}>
+              <Text className={styles.saveConfirmText}>保存</Text>
+            </Button>
+            <Button className={styles.saveCancelBtn} onClick={() => setShowSaveInput(false)}>
+              <Text className={styles.saveCancelText}>取消</Text>
+            </Button>
+          </View>
+        )}
       </View>
 
       <View className={styles.filterSection}>

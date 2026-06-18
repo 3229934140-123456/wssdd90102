@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Image } from '@tarojs/components';
+import { View, Text, Image, Button } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import styles from './index.module.scss';
 import UrgentBadge from '@/components/UrgentBadge';
@@ -14,21 +14,23 @@ const DiscussionCard: React.FC<DiscussionCardProps> = ({ data }) => {
   const campusName = campusList.find(c => c.id === data.campus)?.name || '';
   const topicName = topicList.find(t => t.id === data.topic)?.name || '';
 
-  const handleClick = () => {
+  const handleCardClick = () => {
     if (data.eventId) {
       Taro.navigateTo({
         url: `/pages/event-detail/index?id=${data.eventId}`
       });
-    } else {
-      Taro.showToast({
-        title: '暂未关联事件',
-        icon: 'none'
-      });
     }
   };
 
+  const handleAssign = (e) => {
+    e.stopPropagation?.();
+    Taro.navigateTo({
+      url: `/pages/assign-event/index?discussionId=${data.id}`
+    });
+  };
+
   return (
-    <View className={styles.card} onClick={handleClick}>
+    <View className={styles.card} onClick={handleCardClick}>
       <View className={styles.header}>
         <View className={styles.userInfo}>
           <Image className={styles.avatar} src={data.avatar} mode="aspectFill" />
@@ -60,7 +62,13 @@ const DiscussionCard: React.FC<DiscussionCardProps> = ({ data }) => {
       <View className={styles.footer}>
         <Text className={styles.footerText}>💬 {data.replyCount} 回复</Text>
         <Text className={styles.footerText}>👀 {data.viewCount} 浏览</Text>
-        {data.eventId && <Text className={styles.eventLink}>查看事件 →</Text>}
+        {data.eventId ? (
+          <Text className={styles.eventLink}>查看事件 →</Text>
+        ) : (
+          <Button className={styles.assignBtn} onClick={handleAssign}>
+            <Text className={styles.assignBtnText}>归入事件 +</Text>
+          </Button>
+        )}
       </View>
     </View>
   );

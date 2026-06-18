@@ -1,0 +1,247 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background-color: $color-bg-page;
+  padding-bottom: 40rpx;
+}
+
+.discussionCard {
+  margin: $spacing-md $page-padding;
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+}
+
+.discussionLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-sm;
+}
+
+.discussionTitle {
+  display: block;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: $line-height-tight;
+  margin-bottom: $spacing-sm;
+}
+
+.discussionSummary {
+  display: block;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+  @include text-ellipsis-multi(2);
+}
+
+.section {
+  margin: $spacing-md $page-padding;
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+}
+
+.sectionTitle {
+  display: block;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.tabRow {
+  display: flex;
+  margin-bottom: $spacing-lg;
+  background-color: $color-bg-page;
+  border-radius: $radius-button;
+  padding: 6rpx;
+}
+
+.tabBtn {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-md;
+  border-radius: $radius-button;
+  background-color: transparent;
+
+  &.tabActive {
+    background-color: $color-primary;
+  }
+}
+
+.tabBtnText {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+
+  &.tabActiveText {
+    color: $color-text-white;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.formItem {
+  margin-bottom: $spacing-lg;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.formLabel {
+  display: block;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-sm;
+}
+
+.formInput {
+  width: 100%;
+  height: $button-height-md;
+  padding: 0 $spacing-md;
+  background-color: $color-bg-page;
+  border-radius: $radius-md;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  box-sizing: border-box;
+}
+
+.formTextarea {
+  width: 100%;
+  min-height: 160rpx;
+  padding: $spacing-md;
+  background-color: $color-bg-page;
+  border-radius: $radius-md;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  line-height: $line-height-normal;
+  box-sizing: border-box;
+}
+
+.urgencyRow {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.urgencyChip {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0;
+  background-color: $color-bg-page;
+  border: 2rpx solid transparent;
+  border-radius: $radius-md;
+  transition: all $transition-base;
+
+  &.chipUrgent {
+    &.chipActive {
+      background-color: $color-urgent-bg;
+      border-color: $color-urgent;
+      .chipText { color: $color-urgent; font-weight: $font-weight-semibold; }
+    }
+  }
+  &.chipNormal {
+    &.chipActive {
+      background-color: $color-normal-bg;
+      border-color: $color-normal;
+      .chipText { color: $color-normal; font-weight: $font-weight-semibold; }
+    }
+  }
+  &.chipWatch {
+    &.chipActive {
+      background-color: $color-watch-bg;
+      border-color: $color-watch;
+      .chipText { color: $color-watch; font-weight: $font-weight-semibold; }
+    }
+  }
+}
+
+.chipText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.eventList {
+  max-height: 600rpx;
+}
+
+.eventItem {
+  display: flex;
+  padding: $spacing-md;
+  background-color: $color-bg-page;
+  border: 2rpx solid transparent;
+  border-radius: $radius-md;
+  margin-bottom: $spacing-sm;
+  transition: all $transition-base;
+
+  &:active {
+    opacity: 0.9;
+  }
+
+  &.itemActive {
+    background-color: $color-primary-bg;
+    border-color: $color-primary;
+  }
+}
+
+.eventItemInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.eventItemTitle {
+  display: block;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 8rpx;
+  @include text-ellipsis;
+}
+
+.eventItemMeta {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.emptyEvent {
+  padding: 80rpx 0;
+  text-align: center;
+}
+
+.emptyEventText {
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+}
+
+.bottomBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: $spacing-md $page-padding;
+  padding-bottom: calc(#{$spacing-md} + env(safe-area-inset-bottom));
+  background-color: $color-bg-card;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.confirmBtn {
+  @include button-reset;
+  width: 100%;
+  height: $button-height-lg;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: $radius-button;
+
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.confirmBtnText {
+  font-size: $font-size-md;
+  color: $color-text-white;
+  font-weight: $font-weight-semibold;
+}

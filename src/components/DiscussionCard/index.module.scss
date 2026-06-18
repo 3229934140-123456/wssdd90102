@@ -124,3 +124,21 @@
   color: $color-primary;
   font-weight: $font-weight-medium;
 }
+
+.assignBtn {
+  @include button-reset;
+  margin-left: auto;
+  padding: 8rpx 20rpx;
+  background-color: $color-primary-bg;
+  border-radius: $radius-button;
+
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.assignBtnText {
+  font-size: $font-size-xs;
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}

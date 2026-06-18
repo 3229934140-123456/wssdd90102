@@ -2,7 +2,8 @@ export default defineAppConfig({
   pages: [
     'pages/subscribe/index',
     'pages/tracking/index',
-    'pages/event-detail/index'
+    'pages/event-detail/index',
+    'pages/assign-event/index'
   ],
   window: {
     backgroundTextStyle: 'light',

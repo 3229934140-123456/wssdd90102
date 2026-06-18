@@ -132,3 +132,251 @@
   font-size: $font-size-md;
   color: $color-text-tertiary;
 }
+
+.viewTabs {
+  display: flex;
+  margin-top: $spacing-lg;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: $radius-md;
+  padding: 6rpx;
+  gap: $spacing-xs;
+}
+
+.viewTabBtn {
+  @include button-reset;
+  flex: 1;
+  height: 76rpx;
+  background-color: transparent;
+  border-radius: $radius-sm;
+  transition: all $transition-base;
+
+  &.viewTabActive {
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+}
+
+.viewTabText {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.8);
+
+  &.viewTabActiveText {
+    color: $color-text-white;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.summaryContainer {
+  padding: $spacing-md $page-padding;
+}
+
+.summaryCard {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+}
+
+.summaryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-lg;
+  padding-bottom: $spacing-md;
+  border-bottom: 2rpx solid $color-divider;
+}
+
+.summaryTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.summaryActions {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.actionBtnGhost {
+  padding: 10rpx 22rpx;
+  background-color: $color-primary-bg;
+  border-radius: $radius-button;
+
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.actionBtnGhostText {
+  font-size: $font-size-xs;
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
+
+.summaryContent {
+  background-color: $color-bg-page;
+  border-radius: $radius-md;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+}
+
+.summaryText {
+  display: block;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  line-height: $line-height-loose;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.copyAllBtn {
+  @include button-reset;
+  width: 100%;
+  height: $button-height-lg;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: $radius-button;
+
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.copyAllText {
+  font-size: $font-size-md;
+  color: $color-text-white;
+  font-weight: $font-weight-semibold;
+}
+
+.summaryEmpty {
+  padding: 80rpx 0;
+  text-align: center;
+}
+
+.summaryEmptyIcon {
+  display: block;
+  font-size: 80rpx;
+  margin-bottom: $spacing-md;
+}
+
+.summaryEmptyText {
+  display: block;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.summaryEmptyHint {
+  display: block;
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  line-height: $line-height-normal;
+  margin-bottom: $spacing-xl;
+  padding: 0 $spacing-xxl;
+}
+
+.generateNowBtn {
+  @include button-reset;
+  display: block;
+  margin: 0 auto;
+  padding: 0 $spacing-xxxl;
+  height: $button-height-lg;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: $radius-button;
+
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.generateNowText {
+  font-size: $font-size-md;
+  color: $color-text-white;
+  font-weight: $font-weight-semibold;
+}
+
+.urgentSectionTitle {
+  display: block;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-urgent;
+  margin-bottom: $spacing-md;
+  padding-bottom: $spacing-sm;
+  border-bottom: 2rpx solid $color-divider;
+}
+
+.urgentCard {
+  background-color: $color-urgent-bg;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  margin-bottom: $spacing-md;
+  border: 2rpx solid transparent;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.urgentCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-sm;
+}
+
+.urgentCardTags {
+  display: flex;
+  align-items: center;
+}
+
+.urgentCardTime {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.urgentCardTitle {
+  display: block;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+  @include text-ellipsis;
+}
+
+.urgentCardSummary {
+  display: block;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+  @include text-ellipsis-multi(2);
+  margin-bottom: $spacing-md;
+}
+
+.urgentCardActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: $spacing-sm;
+  border-top: 2rpx dashed $color-border;
+}
+
+.urgentCardPosts {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.urgentDetailBtn {
+  padding: 6rpx 16rpx;
+  background-color: $color-bg-card;
+  border-radius: $radius-xs;
+
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.urgentDetailText {
+  font-size: $font-size-xs;
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
