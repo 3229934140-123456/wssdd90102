@@ -1,0 +1,36 @@
+@use '@/styles/variables.scss' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rpx 16rpx;
+  border-radius: $radius-sm;
+  line-height: 1;
+
+  .text {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.urgent {
+  background-color: $color-urgent-bg;
+  .text {
+    color: $color-urgent;
+  }
+}
+
+.normal {
+  background-color: $color-normal-bg;
+  .text {
+    color: $color-normal;
+  }
+}
+
+.watch {
+  background-color: $color-watch-bg;
+  .text {
+    color: $color-watch;
+  }
+}

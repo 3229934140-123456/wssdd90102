@@ -1,0 +1,213 @@
+import type { Discussion, Campus, Topic } from '@/types';
+
+export const campusList: Campus[] = [
+  { id: 'east', name: '东校区' },
+  { id: 'west', name: '西校区' },
+  { id: 'south', name: '南校区' },
+  { id: 'north', name: '北校区' },
+  { id: 'main', name: '主校区' }
+];
+
+export const topicList: Topic[] = [
+  { id: 'canteen1', name: '一食堂', category: 'canteen' },
+  { id: 'canteen2', name: '二食堂', category: 'canteen' },
+  { id: 'canteen3', name: '三食堂', category: 'canteen' },
+  { id: 'dorm-hot', name: '宿舍热水', category: 'dormitory' },
+  { id: 'dorm-net', name: '宿舍网络', category: 'dormitory' },
+  { id: 'dorm-elec', name: '宿舍供电', category: 'dormitory' },
+  { id: 'activity-welcome', name: '迎新晚会', category: 'activity' },
+  { id: 'activity-sports', name: '校运动会', category: 'activity' },
+  { id: 'notice-exam', name: '考试通知', category: 'notice' },
+  { id: 'notice-register', name: '开学注册', category: 'notice' }
+];
+
+export const defaultKeywords = [
+  '二食堂', '迎新晚会', '宿舍热水', '涨价', '停电', '停水',
+  '投诉', '建议', '差评', '好评', '安排', '取消'
+];
+
+export const mockDiscussions: Discussion[] = [
+  {
+    id: 'd1',
+    title: '二食堂今天的菜又涨价了？',
+    content: '今天去二食堂打饭，发现红烧肉从8块涨到10块了，素菜也涨了5毛。这已经是这个学期第二次涨价了，大家有没有发现？',
+    author: '吃货小王',
+    avatar: 'https://picsum.photos/id/64/200/200',
+    campus: 'main',
+    topic: 'canteen2',
+    keywords: ['二食堂', '涨价'],
+    urgency: 'urgent',
+    source: '校园论坛',
+    postTime: '2026-06-19 12:30',
+    replyCount: 47,
+    viewCount: 328,
+    eventId: 'e1'
+  },
+  {
+    id: 'd2',
+    title: '宿舍热水又不热了！连续三天了',
+    content: '东校区3号楼的热水系统这三天都出问题，晚上十点就没热水了，早上也是温的。打了后勤电话说派人来看，但一直没人来修。',
+    author: '要洗澡的同学',
+    avatar: 'https://picsum.photos/id/91/200/200',
+    campus: 'east',
+    topic: 'dorm-hot',
+    keywords: ['宿舍热水', '投诉'],
+    urgency: 'urgent',
+    source: '贴吧',
+    postTime: '2026-06-19 22:15',
+    replyCount: 89,
+    viewCount: 562,
+    eventId: 'e2'
+  },
+  {
+    id: 'd3',
+    title: '迎新晚会节目单出来了！大家看看怎么样',
+    content: '刚看到学生会发的迎新晚会节目单，有歌舞、相声、乐队表演，还有魔术！感觉今年阵容挺强的，大家期待吗？',
+    author: '文娱小能手',
+    avatar: 'https://picsum.photos/id/177/200/200',
+    campus: 'main',
+    topic: 'activity-welcome',
+    keywords: ['迎新晚会', '安排'],
+    urgency: 'normal',
+    source: '校园论坛',
+    postTime: '2026-06-19 10:00',
+    replyCount: 156,
+    viewCount: 1204
+  },
+  {
+    id: 'd4',
+    title: '三食堂新开的麻辣香锅窗口有人试过吗',
+    content: '路过三食堂看到二楼新开了麻辣香锅，排队的人还挺多的，有没有吃过的同学说说味道怎么样？价格贵不贵？',
+    author: '美食探店',
+    avatar: 'https://picsum.photos/id/338/200/200',
+    campus: 'south',
+    topic: 'canteen3',
+    keywords: ['三食堂', '好评'],
+    urgency: 'watch',
+    source: '校园论坛',
+    postTime: '2026-06-19 13:45',
+    replyCount: 23,
+    viewCount: 189
+  },
+  {
+    id: 'd5',
+    title: '关于期末考试时间安排的通知',
+    content: '教务处刚发了本学期期末考试安排，大家可以去教务系统查看。注意不同科目考试地点不同，提前确认考场。',
+    author: '教务处小助手',
+    avatar: 'https://picsum.photos/id/1027/200/200',
+    campus: 'main',
+    topic: 'notice-exam',
+    keywords: ['考试通知', '安排'],
+    urgency: 'normal',
+    source: '学院通知',
+    postTime: '2026-06-19 09:00',
+    replyCount: 12,
+    viewCount: 2340
+  },
+  {
+    id: 'd6',
+    title: '西校区宿舍又停电了！',
+    content: '西校区5号楼突然停电了，现在一片漆黑，空调也用不了，这么热的天怎么睡啊！有人知道什么时候来电吗？',
+    author: '热得睡不着',
+    avatar: 'https://picsum.photos/id/1027/200/200',
+    campus: 'west',
+    topic: 'dorm-elec',
+    keywords: ['停电', '投诉'],
+    urgency: 'urgent',
+    source: '贴吧',
+    postTime: '2026-06-19 23:20',
+    replyCount: 203,
+    viewCount: 876,
+    eventId: 'e3'
+  },
+  {
+    id: 'd7',
+    title: '校运动会报名开始啦！',
+    content: '一年一度的校运动会下个月就要举行了，各个项目的报名已经开始，有兴趣的同学抓紧时间在体育学院官网报名！',
+    author: '体育部干事',
+    avatar: 'https://picsum.photos/id/177/200/200',
+    campus: 'main',
+    topic: 'activity-sports',
+    keywords: ['校运动会', '安排'],
+    urgency: 'normal',
+    source: '校园论坛',
+    postTime: '2026-06-19 14:30',
+    replyCount: 67,
+    viewCount: 445
+  },
+  {
+    id: 'd8',
+    title: '有人知道宿舍网什么时候能修好吗',
+    content: '南校区宿舍网络从昨天下午开始就断断续续的，今天直接连不上了。打了网络中心电话说在排查，但还没消息，有同学知道情况吗？',
+    author: '上网冲浪',
+    avatar: 'https://picsum.photos/id/91/200/200',
+    campus: 'south',
+    topic: 'dorm-net',
+    keywords: ['宿舍网络', '投诉'],
+    urgency: 'watch',
+    source: '贴吧',
+    postTime: '2026-06-19 18:00',
+    replyCount: 34,
+    viewCount: 278
+  },
+  {
+    id: 'd9',
+    title: '二食堂三楼的拉面真的绝了',
+    content: '推荐一下二食堂三楼的兰州拉面，汤头很鲜，面条筋道，牛肉分量也足，才12块一碗！大家可以去试试。',
+    author: '拉面爱好者',
+    avatar: 'https://picsum.photos/id/64/200/200',
+    campus: 'main',
+    topic: 'canteen2',
+    keywords: ['二食堂', '好评'],
+    urgency: 'watch',
+    source: '校园论坛',
+    postTime: '2026-06-19 19:20',
+    replyCount: 18,
+    viewCount: 156
+  },
+  {
+    id: 'd10',
+    title: '关于开学注册的重要提醒',
+    content: '各位同学请注意，新学期注册时间为9月1日-9月3日，请携带学生证和身份证到各学院行政办公室办理。逾期未注册将影响选课。',
+    author: '学生事务中心',
+    avatar: 'https://picsum.photos/id/1027/200/200',
+    campus: 'main',
+    topic: 'notice-register',
+    keywords: ['开学注册', '安排'],
+    urgency: 'normal',
+    source: '学院通知',
+    postTime: '2026-06-19 08:30',
+    replyCount: 5,
+    viewCount: 1890
+  },
+  {
+    id: 'd11',
+    title: '一食堂的菜感觉越来越咸了',
+    content: '最近吃一食堂的菜总觉得特别咸，是不是厨师换了？还是盐不要钱？吃了一下午都在喝水。',
+    author: '清淡饮食党',
+    avatar: 'https://picsum.photos/id/338/200/200',
+    campus: 'north',
+    topic: 'canteen1',
+    keywords: ['一食堂', '差评', '建议'],
+    urgency: 'watch',
+    source: '校园论坛',
+    postTime: '2026-06-19 12:45',
+    replyCount: 29,
+    viewCount: 234
+  },
+  {
+    id: 'd12',
+    title: '迎新晚会需要招募志愿者！',
+    content: '学生会正在招募迎新晚会志愿者，负责现场引导、道具搬运等工作。有意愿参加的同学请于本周五前到学生会办公室报名，有志愿时长哦！',
+    author: '学生会志愿者部',
+    avatar: 'https://picsum.photos/id/177/200/200',
+    campus: 'main',
+    topic: 'activity-welcome',
+    keywords: ['迎新晚会', '安排'],
+    urgency: 'normal',
+    source: '校园论坛',
+    postTime: '2026-06-19 16:00',
+    replyCount: 45,
+    viewCount: 378
+  }
+];

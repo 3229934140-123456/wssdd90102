@@ -1,0 +1,126 @@
+@use '@/styles/variables.scss' as *;
+
+.wrapper {
+  display: flex;
+  align-items: flex-start;
+}
+
+.lineColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 48rpx;
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: $radius-round;
+  margin-top: 32rpx;
+  flex-shrink: 0;
+}
+
+.line {
+  width: 4rpx;
+  flex: 1;
+  min-height: 80rpx;
+  background-color: $color-border;
+  margin-top: $spacing-xs;
+}
+
+.contentColumn {
+  flex: 1;
+  min-width: 0;
+  padding-left: $spacing-sm;
+  padding-bottom: $spacing-lg;
+}
+
+.typeTag {
+  margin-bottom: $spacing-sm;
+}
+
+.typeText {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+
+  &.typeOriginal {
+    color: $color-primary;
+  }
+  &.typeRepost {
+    color: $color-warning;
+  }
+  &.typeReply {
+    color: $color-text-tertiary;
+  }
+}
+
+.typeOriginal {
+  background-color: $color-primary;
+}
+
+.typeRepost {
+  background-color: $color-warning;
+}
+
+.typeReply {
+  background-color: $color-text-tertiary;
+}
+
+.card {
+  background-color: $color-bg-card;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: $spacing-md;
+}
+
+.avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: $radius-round;
+  margin-right: $spacing-sm;
+  flex-shrink: 0;
+}
+
+.userMeta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.author {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  @include text-ellipsis;
+}
+
+.metaText {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-top: 4rpx;
+}
+
+.content {
+  display: block;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  line-height: $line-height-normal;
+}
+
+.footer {
+  margin-top: $spacing-md;
+  padding-top: $spacing-md;
+  border-top: 2rpx solid $color-divider;
+}
+
+.footerText {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}

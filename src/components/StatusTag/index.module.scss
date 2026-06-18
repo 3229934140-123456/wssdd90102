@@ -1,0 +1,43 @@
+@use '@/styles/variables.scss' as *;
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rpx 20rpx;
+  border-radius: $radius-sm;
+  line-height: 1;
+
+  .text {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.observing {
+  background-color: $color-status-observing-bg;
+  .text {
+    color: $color-status-observing;
+  }
+}
+
+.contacted {
+  background-color: $color-status-contacted-bg;
+  .text {
+    color: $color-status-contacted;
+  }
+}
+
+.pending {
+  background-color: $color-status-pending-bg;
+  .text {
+    color: $color-status-pending;
+  }
+}
+
+.clarify {
+  background-color: $color-status-clarify-bg;
+  .text {
+    color: $color-status-clarify;
+  }
+}
